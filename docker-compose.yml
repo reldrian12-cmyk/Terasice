@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - FIREBASE_DB_URL=http://firebase-emulator:8080
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - firebase-emulator
+    command: npm run dev
+
+  firebase-emulator:
+    image: firebase-emulator
+    ports:
+      - "4000:4000"
+      - "8080:8080"
+      - "9099:9099"
+    volumes:
+      - ./firebase-data:/firebase-data
+
+  frontend:
+    image: node:18
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    command: npm run dev
+
+volumes:
+  firebase-data:

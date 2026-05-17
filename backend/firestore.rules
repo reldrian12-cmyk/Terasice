@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Public read menu
+    match /menu/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Queue - read only untuk public
+    match /queue/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Orders - semua bisa baca (untuk tracking), hanya admin bisa edit
+    match /orders/{document=**} {
+      allow read: if true;
+      allow create: if request.size['buyerName'] > 0;
+      allow update, delete: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Stats - admin only
+    match /stats/{document=**} {
+      allow read: if request.auth != null && request.auth.token.admin == true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // System status
+    match /system/{document=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Invoices
+    match /invoices/{document=**} {
+      allow read: if request.auth != null && request.auth.token.admin == true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+  }
+}

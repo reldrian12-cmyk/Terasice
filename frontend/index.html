@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="TerasIce - Pesan Es Krim & Float Favoritmu Secara Online" />
+    <meta name="keywords" content="es krim, float, pemesanan online, delivery, dine-in" />
+    <meta property="og:title" content="TerasIce — Pemesanan Es Krim & Float" />
+    <meta property="og:description" content="Pesan menu favoritmu dengan mudah melalui platform TerasIce" />
+    <meta property="og:image" content="./assets/og-image.png" />
+    <meta property="og:type" content="website" />
+    
+    <title>TerasIce — Pemesanan</title>
+    <link rel="icon" href="./assets/favicon.ico" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#6366f1" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <img class="brand__logo" src="./assets/logo.png" alt="TerasIce" />
+          <div>
+            <div class="brand__name">TerasIce</div>
+            <div class="brand__tag">Ice Cream & Float</div>
+          </div>
+        </div>
+
+        <nav class="topbar__nav">
+          <a class="btn btn--ghost" href="./admin.html" title="Admin">Admin</a>
+          <button class="btn btn--ghost" id="statusBtn" title="Status Sistem">
+            <span id="statusIndicator">●</span> Online
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page">
+      <section class="hero">
+        <div class="hero__left">
+          <h1 class="hero__title">Laman Pemesanan</h1>
+          <p class="hero__subtitle">
+            Pilih menu favoritmu, tentukan <b>dine-in</b> atau <b>takeaway</b>, lalu pilih metode
+            pembayaran.
+          </p>
+          <div class="chips">
+            <div class="chip" id="clockChip">Memuat waktu…</div>
+            <div class="chip chip--soft" id="queueChip">Antrian hari ini: —</div>
+          </div>
+        </div>
+        <div class="hero__right">
+          <div class="card card--glow">
+            <div class="card__title">Ringkasan Pesanan</div>
+            <div class="summary">
+              <div class="summary__row">
+                <div class="summary__label">Nama</div>
+                <div class="summary__value" id="summaryName">—</div>
+              </div>
+              <div class="summary__row">
+                <div class="summary__label">Tipe</div>
+                <div class="summary__value" id="summaryType">—</div>
+              </div>
+              <div class="summary__row">
+                <div class="summary__label">Pembayaran</div>
+                <div class="summary__value" id="summaryPay">—</div>
+              </div>
+              <div class="summary__divider"></div>
+              <div class="summary__row summary__row--big">
+                <div class="summary__label">Total</div>
+                <div class="summary__value" id="summaryTotal">Rp 0</div>
+              </div>
+              <button class="btn btn--primary btn--wide" id="submitBtn">Buat Pesanan</button>
+              <p class="hint">
+                Maks. beli per menu: <b id="maxPerItemLabel">5</b> pcs (bisa diubah admin).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="card">
+          <div class="card__title">0) Data Pemesan</div>
+          <div class="row">
+            <div class="field" style="min-width: 260px">
+              <label>Nama Pemesan</label>
+              <input class="input" id="buyerName" placeholder="Contoh: Andi" />
+              <div class="small">Nama akan tampil di struk/antrian.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__title">1) Pilih Tipe Pesanan</div>
+          <div class="radio-grid" id="typeGroup">
+            <label class="radio-card">
+              <input type="radio" name="orderType" value="Dine-in" />
+              <span class="radio-card__title">Dine-in</span>
+              <span class="radio-card__desc">Makan di tempat</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="orderType" value="Takeaway" />
+              <span class="radio-card__title">Takeaway</span>
+              <span class="radio-card__desc">Dibawa pulang</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">2) Metode Pembayaran</div>
+          <div class="radio-grid" id="payGroup">
+            <label class="radio-card">
+              <input type="radio" name="payment" value="Cash (Tunai) di kasir" />
+              <span class="radio-card__title">Cash (Tunai)</span>
+              <span class="radio-card__desc">Bayar di kasir</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="payment" value="QRIS" />
+              <span class="radio-card__title">QRIS</span>
+              <span class="radio-card__desc">Scan QRIS</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu">
+        <div class="section-head">
+          <h2>Menu Ice Cream</h2>
+          <p class="muted">Geser jumlah, stok akan berkurang setelah pesanan dibuat.</p>
+        </div>
+        <div class="grid" id="icecreamGrid"></div>
+
+        <div class="section-head section-head--spaced">
+          <h2>Minuman Float</h2>
+          <p class="muted">Per menu bisa dibeli beberapa pcs, sesuai batas admin.</p>
+        </div>
+        <div class="grid" id="floatGrid"></div>
+      </section>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__head">
+          <div class="modal__title" id="modalTitle">Pesanan Berhasil</div>
+          <button class="icon-btn" data-close="true" aria-label="Tutup">✕</button>
+        </div>
+        <div class="modal__body">
+          <div class="ticket">
+            <div class="ticket__top">
+              <div>
+                <div class="ticket__brand">TerasIce</div>
+                <div class="ticket__meta" id="ticketTime">—</div>
+              </div>
+              <div class="ticket__queue">
+                <div class="ticket__queueLabel">No. Antrian</div>
+                <div class="ticket__queueValue" id="ticketQueue">—</div>
+              </div>
+            </div>
+            <div class="ticket__line"></div>
+            <div class="ticket__rows" id="ticketItems"></div>
+            <div class="ticket__line"></div>
+            <div class="ticket__bottom">
+              <div class="ticket__meta" id="ticketTypePay">—</div>
+              <div class="ticket__total" id="ticketTotal">Rp 0</div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 12px">
+            Simpan nomor antrian untuk dipanggil saat pesanan siap.
+          </p>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--primary" data-close="true">Selesai</button>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 1rem; margin: 1rem; border-radius: 0.5rem; color: #856404;">
+        <strong>⚠️ JavaScript diperlukan</strong><br>
+        Aplikasi TerasIce memerlukan JavaScript untuk berfungsi. Silakan aktifkan JavaScript di browser Anda.
+      </div>
+    </noscript>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

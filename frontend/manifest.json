@@ -1,0 +1,53 @@
+{
+  "name": "TerasIce - Pemesanan Es Krim & Float",
+  "short_name": "TerasIce",
+  "description": "Platform pemesanan online es krim dan float dari TerasIce",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#6366f1",
+  "prefer_related_applications": false,
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buat Pesanan",
+      "short_name": "Pesan",
+      "description": "Buat pesanan baru di TerasIce",
+      "url": "/?action=order",
+      "icons": [
+        {
+          "src": "./assets/shortcut-order.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
